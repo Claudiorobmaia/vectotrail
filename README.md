@@ -11,6 +11,7 @@ Single-page project built with HTML, CSS, and JavaScript. No installation is req
 ## Main files
 
 - Page content, navigation, contact details, and form: `index.html`.
+- Help Center content: `help/index.html` (published at `/help/`).
 - Colors and section backgrounds: `assets/css/style.css`.
 - Topographic background: `assets/css/map-background.css` and `assets/js/map-background.js`.
 - General interactions: `assets/js/script.js`.
@@ -32,3 +33,7 @@ Copy the replacement image to `assets/images`, then update these variables at th
 Use large horizontal images, preferably at least 1920 × 1080 pixels.
 
 The interface carousel images and text are configured in `assets/js/carousel.js`.
+
+## Help page
+
+The main hamburger menu already links to `/help/`. Keep the `help` folder beside the main `index.html` when uploading or deploying the project.

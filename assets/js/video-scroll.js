@@ -4,48 +4,85 @@ const videoPhone = document.querySelector("#video-phone");
 const heroSection = document.querySelector(".hero");
 
 if (videoPhone && heroSection) {
-  function iniciarVideoScroll() {
-    videoPhone.pause();
-    videoPhone.currentTime = 0;
+  let videoTween;
+  let videoLiberado = false;
 
-    gsap.to(videoPhone, {
-      currentTime: videoPhone.duration,
+  videoPhone.muted = true;
+  videoPhone.defaultMuted = true;
+  videoPhone.playsInline = true;
+
+  function criarAnimacaoScroll() {
+    if (!Number.isFinite(videoPhone.duration) || videoPhone.duration <= 0) {
+      return;
+    }
+
+    if (videoTween) {
+      videoTween.scrollTrigger.kill();
+      videoTween.kill();
+    }
+
+    videoPhone.pause();
+    videoPhone.currentTime = 0.01;
+
+    videoTween = gsap.to(videoPhone, {
+      currentTime: Math.max(0.01, videoPhone.duration - 0.01),
       ease: "none",
 
       scrollTrigger: {
         trigger: heroSection,
-
-        // Fixa o hero no topo
         start: "top top",
-
-        // Distância da rolagem para reproduzir o vídeo
         end: "+=1200",
-
-        // Mantém a tela inteira parada
         pin: true,
         pinSpacing: true,
-
-        // Faz o scroll controlar o vídeo
         scrub: 1,
-
         anticipatePin: 1,
-        invalidateOnRefresh: true,
-
-        // Linhas de teste
-        markers: false,
+        invalidateOnRefresh: true
       }
     });
 
     ScrollTrigger.refresh();
   }
 
-  if (videoPhone.readyState >= 1) {
-    iniciarVideoScroll();
-  } else {
-    videoPhone.addEventListener(
-      "loadedmetadata",
-      iniciarVideoScroll,
-      { once: true }
-    );
+  async function liberarVideoSafari() {
+    if (videoLiberado) return;
+
+    try {
+      await videoPhone.play();
+      videoPhone.pause();
+      videoLiberado = true;
+      criarAnimacaoScroll();
+    } catch (erro) {
+      console.warn("O Safari ainda não liberou o vídeo:", erro);
+    }
   }
+
+  function prepararVideo() {
+    criarAnimacaoScroll();
+
+    // Safari aceita melhor o controle após play() e pause().
+    liberarVideoSafari();
+  }
+
+  if (videoPhone.readyState >= 1) {
+    prepararVideo();
+  } else {
+    videoPhone.addEventListener("loadedmetadata", prepararVideo, {
+      once: true
+    });
+  }
+
+  // Segurança adicional para iPhone/iPad.
+  document.addEventListener("touchstart", liberarVideoSafari, {
+    once: true,
+    passive: true
+  });
+
+  document.addEventListener("pointerdown", liberarVideoSafari, {
+    once: true,
+    passive: true
+  });
+
+  window.addEventListener("pageshow", () => {
+    ScrollTrigger.refresh();
+  });
 }

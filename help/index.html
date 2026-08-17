@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VectoTrail help: configure an external AI API and import compatible TFLite models.">
+  <title>Help Center | VectoTrail</title>
+  <link rel="icon" href="../assets/images/logo-vectotrail.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+  <main class="help-page">
+    <header class="help-header">
+      <nav class="container help-nav" aria-label="Help navigation">
+        <a class="logo" href="../" aria-label="VectoTrail home">
+          <img src="../assets/images/logo-vectotrail.svg" alt="VectoTrail logo">
+          <span>VECTOTRAIL</span>
+        </a>
+        <a class="help-back" href="../"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+      </nav>
+    </header>
+
+    <section class="help-hero">
+      <div class="container">
+        <p class="section-label light">VECTOTRAIL SUPPORT</p>
+        <h1>Help Center</h1>
+        <p>Technical guides for connecting external AI providers and importing custom Computer Vision models into VectoTrail.</p>
+      </div>
+    </section>
+
+    <div class="container help-layout">
+      <aside class="help-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#external-ai">External AI API</a>
+        <a href="#tflite-model">TFLite Models</a>
+        <a href="mailto:support@vectotrail.com">Contact Support</a>
+      </aside>
+
+      <div class="help-content">
+        <article class="help-article" id="external-ai">
+          <p class="section-label light">CLOUD AI</p>
+          <h2>How to Configure an External AI (LLM) API in VectoTrail</h2>
+          <p>In addition to the AI models that run locally on your device, VectoTrail can connect both the Chat and Autonomous Agents to a cloud-based AI provider. This allows you to use more powerful models, reduce on-device resource usage, or leverage an existing subscription with your preferred AI platform.</p>
+
+          <h3>OpenAI-Compatible API Support</h3>
+          <p>VectoTrail uses the industry-standard OpenAI Chat Completions API (<code>/chat/completions</code>), making it compatible with most leading AI providers, including:</p>
+          <ul>
+            <li><strong>OpenAI</strong> – <a href="https://api.openai.com/v1" target="_blank" rel="noopener noreferrer">https://api.openai.com/v1</a></li>
+            <li><strong>Groq</strong> – <a href="https://api.groq.com/openai/v1" target="_blank" rel="noopener noreferrer">https://api.groq.com/openai/v1</a></li>
+            <li><strong>OpenRouter</strong> – <a href="https://openrouter.ai/api/v1" target="_blank" rel="noopener noreferrer">https://openrouter.ai/api/v1</a></li>
+            <li><strong>Ollama</strong> – <code>http://YOUR_IP:11434/v1</code></li>
+            <li><strong>LM Studio</strong> – OpenAI-compatible local endpoint</li>
+            <li><strong>Any OpenAI-compatible service</strong> – self-hosted deployments, enterprise gateways, proxies, and custom infrastructures</li>
+          </ul>
+
+          <h3>Supported Features</h3>
+          <ul>
+            <li><strong>Streaming Responses</strong> – Receive answers in real time as they are generated.</li>
+            <li><strong>Vision Models</strong> – Attach images directly in chat. Images are sent using the OpenAI vision format and can be analyzed by models that support visual input.</li>
+            <li><strong>Tool Calling (Function Calling)</strong> – Enables Autonomous Agents to perform real actions within your project, such as querying layers, analyzing data, creating records, and more.</li>
+          </ul>
+
+          <h3>Configuration Fields</h3>
+          <div class="help-table-wrap">
+            <table class="help-table">
+              <thead><tr><th>Field</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>Base URL (Endpoint)</td><td>Enter the provider's API endpoint without adding <code>/chat/completions</code>. VectoTrail automatically appends the required path. Example: <code>https://api.openai.com/v1</code>.</td></tr>
+                <tr><td>API Key</td><td>Your provider's authentication key. This field may be left blank for local deployments that do not require authentication, such as Ollama or LM Studio. API keys are stored locally and encrypted on your device.</td></tr>
+                <tr><td>Model ID</td><td>The exact model identifier required by your provider. Examples include <code>gpt-4o</code>, <code>llama-3.1-70b-versatile</code>, and <code>anthropic/claude-sonnet-4.5</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Setup Instructions</h3>
+          <ol>
+            <li>Open <strong>AI Hub</strong> and select <strong>Chat</strong> or <strong>Autonomous Agents</strong>.</li>
+            <li>Tap <strong>Models</strong> to open the model selection screen.</li>
+            <li>Select <strong>Cloud API (OpenAI Compatible)</strong>.</li>
+            <li>Enter the <strong>Base URL</strong>, <strong>API Key</strong> (if required), and <strong>Model ID</strong>.</li>
+            <li>Tap <strong>Test &amp; Save</strong>. VectoTrail will perform a live connection test and validate your configuration before saving.</li>
+          </ol>
+
+          <h3>Troubleshooting</h3>
+          <h4>Authentication Error</h4>
+          <p>Verify that your API key is correct, active, and has sufficient credits available.</p>
+          <h4>Model Not Found</h4>
+          <p>Ensure the Model ID exactly matches the identifier provided by your AI service.</p>
+          <h4>Connection Error</h4>
+          <p>Confirm that the endpoint URL is correct and that any local server is reachable from the device.</p>
+
+          <h3>Privacy &amp; Security</h3>
+          <p class="help-note">When using an external AI provider, all requests are sent directly from your device to the selected service. Messages, images, and other transmitted data do not pass through VectoTrail servers. Users remain responsible for reviewing and complying with the privacy policies and terms of use of their chosen AI provider.</p>
+        </article>
+
+        <article class="help-article" id="tflite-model">
+          <p class="section-label light">COMPUTER VISION</p>
+          <h2>How to Create a TFLite Model Compatible with VectoTrail</h2>
+          <p>VectoTrail allows you to import custom TensorFlow Lite (<code>.tflite</code>) object detection models for use in Computer Vision workflows. Typical use cases include weed detection, pest identification, disease monitoring, asset inspection, and other specialized field applications.</p>
+          <p>The platform supports two model formats:</p>
+          <ul><li>MediaPipe models (recommended)</li><li>Standard TFLite models without metadata</li></ul>
+
+          <h3>Option 1: MediaPipe Models (Recommended)</h3>
+          <p>Models exported with MediaPipe Model Maker or other tools that embed standard MediaPipe metadata are automatically recognized by VectoTrail.</p>
+          <p>The application reads class labels directly from the model, eliminating manual configuration and reducing the risk of import errors.</p>
+          <p>Whenever possible, this is the recommended deployment method.</p>
+
+          <h3>Option 2: Standard TFLite Models</h3>
+          <p>Models exported directly from frameworks such as YOLO/Ultralytics can also be imported, provided they follow the compatibility requirements described below.</p>
+
+          <h3>Input Requirements</h3>
+          <ul>
+            <li>Tensor layout: NHWC (<code>[1, height, width, 3]</code>)</li>
+            <li>Supported input types: FLOAT32, UINT8, or INT8</li>
+            <li>NCHW models are not supported</li>
+          </ul>
+
+          <h3>Output Requirements</h3>
+          <ul>
+            <li>Output tensor format must be <code>[1, N, fields]</code>.</li>
+            <li>Non-Maximum Suppression (NMS) must already be embedded in the model graph.</li>
+            <li>N (maximum detections) must not exceed 1500.</li>
+            <li><code>fields</code> must be between 6 and 200.</li>
+          </ul>
+          <p>The first six values of each detection must follow this structure:</p>
+          <code class="help-code">x1, y1, x2, y2, score, class</code>
+          <p>Additional fields, such as segmentation mask coefficients, are ignored during import.</p>
+          <p>Output tensors must use the FLOAT32 data type.</p>
+
+          <h3>Exporting YOLO Models</h3>
+          <p>When exporting from Ultralytics YOLO, enable built-in NMS to generate a compatible output format:</p>
+          <code class="help-code">yolo export model=your_model.pt format=tflite nms=True imgsz=320</code>
+          <p>Adjust the image size (<code>imgsz</code>) to match the dimensions used during training.</p>
+
+          <h3>Class Labels</h3>
+          <p>Models without embedded metadata do not include human-readable class names.</p>
+          <p>During import, you may optionally provide a comma-separated list of labels that matches your model's class indices:</p>
+          <code class="help-code">weed, pest, disease</code>
+          <p>If no labels are supplied, VectoTrail automatically assigns generic names such as Class 0, Class 1, and so on.</p>
+
+          <h3>General Requirements</h3>
+          <ul><li>Maximum model size: 300 MB</li><li>File format: Valid TensorFlow Lite (<code>.tflite</code>)</li></ul>
+
+          <h3>Importing a Model into VectoTrail</h3>
+          <ol>
+            <li>Open <strong>AI Hub → Computer Vision</strong>.</li>
+            <li>Select <strong>Models</strong>.</li>
+            <li>Choose <strong>Import Model</strong>.</li>
+            <li>Select your <code>.tflite</code> file.</li>
+            <li>If required, enter the class labels.</li>
+            <li>Confirm the import.</li>
+          </ol>
+
+          <h3>Common Import Errors</h3>
+          <div class="help-table-wrap">
+            <table class="help-table">
+              <thead><tr><th>Error Message</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>Raw detection grid detected</td><td>The model was exported without built-in NMS. Re-export using <code>nms=True</code>.</td></tr>
+                <tr><td>Quantized output not supported</td><td>The output tensor must use FLOAT32.</td></tr>
+                <tr><td>Invalid input image format</td><td>The model input is not in NHWC format <code>[1,H,W,3]</code>.</td></tr>
+                <tr><td>Unsupported input data type</td><td>Only FLOAT32, UINT8, and INT8 input tensors are supported.</td></tr>
+                <tr><td>Unrecognized output format</td><td>The output tensor does not follow the required <code>[1,N,6+]</code> structure.</td></tr>
+                <tr><td>Invalid TFLite file</td><td>The file is corrupted or is not a valid TensorFlow Lite model.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Performance Recommendation</h3>
+          <p class="help-note">For the best experience on mobile devices, use compact models optimized for TensorFlow Lite and keep input resolutions as low as possible while maintaining acceptable accuracy. Smaller models generally provide faster inference times and lower battery consumption during field operations.</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="help-actions">
+      <p>Need additional assistance?</p>
+      <a class="help-button" href="mailto:support@vectotrail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact Support</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a class="logo footer-logo" href="../"><img src="../assets/images/logo-vectotrail.svg" alt="VectoTrail logo"><span>VECTOTRAIL</span></a>
+      <p>Geospatial intelligence anywhere.</p>
+      <small>© <span id="year"></span> VectoTrail. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>document.querySelector('#year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
